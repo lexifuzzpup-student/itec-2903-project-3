@@ -1,8 +1,24 @@
 # itec-2903-lecture-9
 
 ## Setup
-Copy the `.env.example` file to `.env` and fill in its information.
+Create your `.env`:
+```sh
+cp .env.example .env
+```
+Fill in its information with your own keys and configuration.
 
-Install dependencies with `pip install -r requirements.txt`.
+### Install dependencies:
+```sh
+pip install -r requirements.txt
+```
 
-Run `./setup.sh` to download additional files and set up RAG.
+### Download additional RAG files and generate RAG embeddings:
+```sh
+./setup.sh
+```
+
+## Running
+To start a chat with the agent, run `main.py`:
+```sh
+python3 main.py
+```
