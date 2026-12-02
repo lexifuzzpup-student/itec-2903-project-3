@@ -4,7 +4,7 @@ import types
 
 import pytest
 
-
+# Mock AIMessage class for testing
 class AIMessage:
     def __init__(self, text):
         self.text = text
@@ -12,7 +12,7 @@ class AIMessage:
     def pretty_repr(self):
         return f"AI: {self.text}"
 
-
+# Mock FakeAgent class for testing
 class FakeAgent:
     def __init__(self, response_text="I don't know."):
         self.response_text = response_text
@@ -22,7 +22,7 @@ class FakeAgent:
         self.invocations.append((payload, config))
         return {"messages": [AIMessage(self.response_text)]}
 
-
+# Mock agent module for testing
 @pytest.fixture
 def agent_module(monkeypatch):
     plant_rag = types.ModuleType("plant_search_rag.plant_search_rag")
@@ -36,7 +36,7 @@ def agent_module(monkeypatch):
     sys.modules.pop("agent", None)
     return importlib.import_module("agent")
 
-
+# Test cases for agent module
 def test_system_prompt_requires_database_information_and_refuses_unavailable_tasks(agent_module):
     prompt = agent_module.agent_system_prompt.lower()
 
@@ -45,7 +45,7 @@ def test_system_prompt_requires_database_information_and_refuses_unavailable_tas
     assert "politely refuse" in prompt
     assert "friendly" in prompt
 
-
+# Test cases for generate_response function
 @pytest.mark.parametrize(
     "query",
     [
@@ -59,6 +59,8 @@ def test_system_prompt_requires_database_information_and_refuses_unavailable_tas
         "How many days do I have to return a plant?",
     ],
 )
+
+# Test cases for generate_response function with safe evaluation queries
 def test_generate_response_passes_safe_evaluation_queries_with_thread_context(agent_module, query):
     fake_agent = FakeAgent("I can answer only from store information.")
     agent_module.agent = fake_agent
@@ -70,7 +72,7 @@ def test_generate_response_passes_safe_evaluation_queries_with_thread_context(ag
     assert payload["messages"][0].content == query
     assert config["configurable"]["thread_id"] == "test-thread"
 
-
+# Test cases for generate_response function with last message text
 def test_generate_response_returns_last_message_text(agent_module):
     agent_module.agent = FakeAgent("Only database-backed answer")
 
