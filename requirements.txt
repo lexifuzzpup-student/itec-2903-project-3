@@ -5,3 +5,4 @@ langchain-text-splitters
 requests
 rich
 python-dotenv
+pytest

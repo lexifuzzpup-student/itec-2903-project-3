@@ -17,7 +17,11 @@ If an error occurs, a dictionary with one key, error, will be returned.
 # get the order status for an order id from the api
 @tool(description=order_status_tool_description)
 def get_order_status(order_id: int) -> dict:
-    # create endpoint (there is a bug here, where order_id can be less than 1000000000, which produces a non-10-digit order id)
+    # Add validation because order IDs must always contain exactly 10 digits.
+    if isinstance(order_id, bool) or not isinstance(order_id, int) or not 1_000_000_000 <= order_id <= 9_999_999_999:
+        raise ValueError("order_id must be a 10-digit integer")
+
+    # get the endpoint for the order id
     url = f"{BASE_API_URL}/orders/status/{str(order_id)}"
 
     # make web request
