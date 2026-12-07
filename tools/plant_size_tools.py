@@ -33,10 +33,10 @@ Takes any of these numbers, and at least one is required: max_height, max_width,
 - max_height and max_width: the plant can be no taller or no wider than this, so it fits the space.
 - min_height and min_width: the plant must be at least this tall or wide, so it fills the space.
 Width means how far the plant spreads, so the depth of a windowsill or shelf limits the plant's width.
-Takes unit, the unit the numbers are in: "cm", "in", or "ft". Pass the customer's numbers in the unit they used and let this tool convert them. Don't convert them yourself.
+Takes a unit, being one of: "cm"/"centimeter"/"centimeters, "in"/"inch"/"inches", or "ft"/"foot"/"feet". Pass the customer's numbers in the unit they used and let this tool convert them. Don't convert them yourself.
 For example, a windowsill 8 inches deep is max_width=8, unit="in".
 Returns a list of plants that fit. Each plant has an integer id, name, scientific name, description, price, care instructions, and dimensions.
-Dimensions give the plant's full-grown max height and max width in both centimeters and inches. Use these labeled sizes when telling the customer how big a plant gets. Plants may be smaller than this when they're bought.
+Dimensions give the plant's full-grown max height and max width in the unit defined. Use these labeled sizes when telling the customer how big a plant gets. Plants may be smaller than this when they're bought.
 Only recommend plants that are in the returned list.
 If no plants fit, the input is invalid, or the API fails, a string explaining the problem is returned.
 """
@@ -161,12 +161,10 @@ def search_plants_by_size(
         if height is None or width is None:
             continue
 
-        # api numbers are centimeters, add inches next to them
+        # api numbers are centimeters, convert into passed units
         plant["dimensions"] = {
-            "max_height_cm": height,
-            "max_width_cm": width,
-            "max_height_in": round(height / 2.54, 1),
-            "max_width_in": round(width / 2.54, 1),
+            "max_height_" + unit: round(height / to_centimeters, 2),
+            "max_width_" + unit: round(width / to_centimeters, 2)
         }
 
     # everything worked so hand back the plant list
