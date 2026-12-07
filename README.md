@@ -1,5 +1,12 @@
 # itec-2903-lecture-9
 
+# Plant Store LLM Chatbot
+This is a chatbot for a Plant Store using Google Gemini that can search for:
+    - Store Order Status for Customers
+    - General store policies on returns, refunds, etc.
+    - Level of care needed for each unique plant in store
+    - Searching for specific plants by size
+
 ## Setup
 Create your `.env`:
 ```sh
