@@ -10,6 +10,7 @@ BASE_API_URL = os.environ["BASE_API_URL"]
 plant_dict_content_instruction = """
 Each plant has an integer id, name, scientific name, description, price, and care instructions.
 Care instructions contain how much light is needed, how often to water, what soil to plant it in, what temperature ranges it thrives in, a tip for taking care of it, and how easy it is to take care of (care level).
+Each plant also has dimensions: max_height and max_width, in centimeters. When telling a customer a size, also give it in inches (1 inch = 2.54 cm).
 """
 
 search_plants_by_price_tool_description = f"""
@@ -38,6 +39,7 @@ Takes a plant name.
 Returns a list of plants which match that name.
 {plant_dict_content_instruction}
 Makes case-insensitive, partial matches. For example, "bird" will match "Bird of Paradise."
+If an empty list is returned, the store doesn't sell a plant with that name. Tell the customer that, and don't describe the plant.
 Will return a string if an error occurs in the API.
 """
 
