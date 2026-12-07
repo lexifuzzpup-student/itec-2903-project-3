@@ -8,6 +8,8 @@ from tools.order_status_tools import get_order_status
 from tools.plant_search_tools import search_plants_by_price, search_plants_by_name
 from plant_search_rag.plant_search_rag import plant_rag_query
 from return_policy_rag.return_policy_rag import return_policy_rag_query
+from tools.care_level_tools import search_plants_by_care_level
+from tools.plant_size_tools import search_plants_by_size
 
 # read .env
 load_dotenv()
@@ -27,7 +29,7 @@ If the user asks for assistance about anything that you can't access about our s
 # create front-facing agent
 agent = create_agent(
     model = LLM_MODEL,
-    tools = [ get_order_status, search_plants_by_price, search_plants_by_name, plant_rag_query, return_policy_rag_query ],
+    tools = [ get_order_status, search_plants_by_price, search_plants_by_name, search_plants_by_care_level, search_plants_by_size, plant_rag_query, return_policy_rag_query ],
     system_prompt = agent_system_prompt,
 
     # save conversations in memory, referenced by a thread id
